@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+
+class User extends Authenticatable
+{
+    use Notifiable;
+
+    protected $table = 'users';
+
+    protected $fillable = [
+        'name', 'email', 'password', 'birth_date', 'foto', 'tipo', 'telefone', 'cpf', 'dark_mode'
+    ];
+
+    protected $hidden = [
+        'password', 'remember_token',
+    ];
+
+    public function isAdmin()
+    {
+        return $this->tipo === 'admin';
+    }
+}
